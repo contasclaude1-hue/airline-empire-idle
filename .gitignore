@@ -1,1 +1,39 @@
-IyAuZ2l0aWdub3JlIOKAlCBBaXJsaW5lIEVtcGlyZTogSWRsZSBUeWNvb24gKEdvZG90IDQpCiMgTnVuY2EgaWdub3Jhcjogc2NyaXB0cyAoKi5nZCksIGNlbmFzICgqLnRzY24pLCBkYWRvcywgZG9jcy4KCiMgR29kb3Qg4oCFIGFycXVpdm9zIGdlcmFkb3MgLyBjYWNoZSBkbyBlZGl0b3IKLmdvZG90LwouaW1wb3J0LwouKi5pbXBvcnQKCiMgRXhwb3J0YcOnw7VlcyBlIGJ1aWxkcwpleHBvcnQvCiouYXBrCiouYWFiCioucGNrCiouZXhlCiouaDg2XzY0CioucGlwCgojIEtleXN0b3JlIC8gYXNzaW5hdHVyYSAoTlVOQ0EgY29tbWl0YXIpCioua2V5c3RvcmUKKi5qa3MKa2V5c3RvcmUucHJvcGVydGllcwoKIyBBcnF1aXZvcyBkZSB1c3XDoXJpbyBkbyBlZGl0b3IKKi5nb2RvdC51aWQKIXNwZW5lcy9NYWluLnRzY24udWlkCgojIFNpc3RlbWEgb3BlcmFjaW9uYWwKLkRTX1N0b3JlClRodW1icy5kYgpkZXNrdG9wLmluaQoKIyBFZGl0b3JlcyAvIElERQoudnNjb2RlLwouaWRlYS8KKi5zd3AKKn4KCiMgQnVpbGQgdGVtcGxhdGUgQW5kcm9pZCAoaW5zdGFsYWRvIGxvY2FsbWVudGUgdmlhIEdvZG90LCBuw6NvIGNvbW1pdGFyKQphbmRyb2lkLwo=
+# .gitignore — Airline Empire: Idle Tycoon (Godot 4)
+# Nunca ignorar: scripts (*.gd), cenas (*.tscn), dados, docs.
+
+# Godot — arquivos gerados / cache do editor
+.godot/
+.import/
+*.import
+
+# Exportações e builds
+export/
+*.apk
+*.aab
+*.pck
+*.exe
+*.x86_64
+*.zip
+
+# Keystore / assinatura (NUNCA commitar)
+*.keystore
+*.jks
+keystore.properties
+
+# Arquivos de usuário do editor
+*.godot.uid
+!scenes/Main.tscn.uid
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores / IDEs
+.vscode/
+.idea/
+*.swp
+*~
+
+# Build template Android (instalado localmente via Godot, não commitar)
+android/
