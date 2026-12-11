@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d47a1"/>
+      <stop offset="100%" stop-color="#1565c0"/>
+    </linearGradient>
+    <linearGradient id="plane" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#e3f2fd"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="24" fill="url(#bg)"/>
+  <!-- Letra A estilizada como avião -->
+  <g fill="url(#plane)">
+    <!-- fuselagem -->
+    <path d="M64 22 L76 74 L64 68 L52 74 Z"/>
+    <!-- asas -->
+    <path d="M52 58 L22 78 L50 72 Z"/>
+    <path d="M76 58 L106 78 L78 72 Z"/>
+    <!-- cauda -->
+    <path d="M58 74 L46 88 L60 82 Z"/>
+    <path d="M70 74 L82 88 L68 82 Z"/>
+  </g>
+  <!-- detalhe laranja: faixa sob a fuselagem -->
+  <path d="M58 84 L70 84 L64 96 Z" fill="#ff6d00"/>
+  <!-- nuvens -->
+  <circle cx="28" cy="100" r="6" fill="#ffffff" opacity="0.35"/>
+  <circle cx="100" cy="26" r="5" fill="#ffffff" opacity="0.35"/>
+</svg>
