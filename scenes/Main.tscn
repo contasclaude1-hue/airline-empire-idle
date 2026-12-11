@@ -1,0 +1,228 @@
+[gd_scene load_steps=26 format=3 uid="uid://c7x9k2m4p8q1s3v5"]
+
+[ext_resource type="Script" path="res://scripts/visual/SceneVisuals.gd" id="1_visuals"]
+[ext_resource type="Script" path="res://scripts/ui/UpdateUI.gd" id="2_updateui"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_ceu"]
+sky_top_color=Color(0.25, 0.55, 0.95, 1)
+sky_horizon_color=Color(0.65, 0.85, 1, 1)
+ground_bottom_color=Color(0.2, 0.35, 0.2, 1)
+ground_horizon_color=Color(0.65, 0.85, 1, 1)
+sun_angle_max=30.0
+
+[sub_resource type="Sky" id="Sky_ceu"]
+sky_material=SubResource("ProceduralSkyMaterial_ceu")
+
+[sub_resource type="Environment" id="Environment_dia"]
+background_mode=2
+sky=SubResource("Sky_ceu")
+ambient_light_source=2
+ambient_light_energy=0.6
+tonemap_mode=2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_grama"]
+albedo_color=Color(0.25, 0.6, 0.25, 1)
+roughness=1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pista"]
+albedo_color=Color(0.2, 0.2, 0.22, 1)
+roughness=0.9
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_terminal"]
+albedo_color=Color(0.92, 0.93, 0.95, 1)
+roughness=0.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_telhado"]
+albedo_color=Color(0.1, 0.35, 0.75, 1)
+roughness=0.6
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_torre"]
+albedo_color=Color(0.85, 0.85, 0.88, 1)
+roughness=0.7
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hangar"]
+albedo_color=Color(0.55, 0.6, 0.65, 1)
+roughness=0.8
+metallic=0.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fuselagem"]
+albedo_color=Color(0.1, 0.4, 0.85, 1)
+roughness=0.4
+metallic=0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_asa"]
+albedo_color=Color(0.95, 0.5, 0.1, 1)
+roughness=0.5
+metallic=0.2
+
+[sub_resource type="BoxMesh" id="BoxMesh_chao"]
+size=Vector3(60, 1, 60)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pista"]
+size=Vector3(8, 0.1, 50)
+
+[sub_resource type="BoxMesh" id="BoxMesh_terminal"]
+size=Vector3(12, 4, 8)
+
+[sub_resource type="BoxMesh" id="BoxMesh_telhado"]
+size=Vector3(13, 0.5, 9)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_torre"]
+top_radius=1.2
+bottom_radius=1.5
+height=10.0
+
+[sub_resource type="BoxMesh" id="BoxMesh_torre_topo"]
+size=Vector3(4, 2, 4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hangar"]
+size=Vector3(10, 5, 8)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fuselagem"]
+top_radius=1.0
+bottom_radius=1.0
+height=8.0
+radial_segments=16
+
+[sub_resource type="BoxMesh" id="BoxMesh_asa"]
+size=Vector3(3, 0.3, 14)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cauda"]
+size=Vector3(0.3, 3, 2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cauda_horizontal"]
+size=Vector3(1.5, 0.2, 4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bico"]
+size=Vector3(1.5, 1.5, 1.5)
+
+[node name="Main" type="Node3D"]
+
+[node name="Sol" type="DirectionalLight3D" parent="."]
+transform=Transform3D(0.866025, -0.353553, 0.353553, 0, 0.707107, 0.707107, -0.5, -0.612372, 0.612372, 0, 20, 0)
+light_energy=1.1
+shadow_enabled=true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment=SubResource("Environment_dia")
+
+[node name="CameraIsometrica" type="Camera3D" parent="."]
+transform=Transform3D(0.707107, -0.5, 0.5, 0, 0.707107, 0.707107, -0.707107, -0.5, 0.5, 20, 25, 20)
+current=true
+fov=50.0
+
+[node name="Aeroporto" type="Node3D" parent="."]
+
+; TEMPORÁRIO: chão de grama (primitiva BoxMesh — substituir por terreno modelado)
+[node name="Chao" type="MeshInstance3D" parent="Aeroporto"]
+transform=Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh=SubResource("BoxMesh_chao")
+surface_material_override/0=SubResource("StandardMaterial3D_grama")
+
+; TEMPORÁRIO: pista (primitiva BoxMesh — substituir por pista modelada com marcações)
+[node name="Pista" type="MeshInstance3D" parent="Aeroporto"]
+transform=Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+mesh=SubResource("BoxMesh_pista")
+surface_material_override/0=SubResource("StandardMaterial3D_pista")
+
+; TEMPORÁRIO: terminal (primitivas BoxMesh — substituir por modelo 3D do terminal)
+[node name="Terminal" type="MeshInstance3D" parent="Aeroporto"]
+transform=Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 2, 0)
+mesh=SubResource("BoxMesh_terminal")
+surface_material_override/0=SubResource("StandardMaterial3D_terminal")
+
+[node name="Telhado" type="MeshInstance3D" parent="Aeroporto"]
+transform=Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12, 4.25, 0)
+mesh=SubResource("BoxMesh_telhado")
+surface_material_override/0=SubResource("StandardMaterial3D_telhado")
+
+; TEMPORÁRIO: torre de controle (primitivas — substituir por modelo 3D)
+[node name="TorreDeControle" type="Node3D" parent="Aeroporto"]
+transform=Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, -12)
+
+[node name="Base" type="MeshInstance3D" parent="Aeroporto/TorreDeControle"]
+transform=Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 5, 0)
+mesh=SubResource("CylinderMesh_torre")
+surface_material_override/0=SubResource("StandardMaterial3D_torre")
+
+[node name="Topo" type="MeshInstance3D" parent="Aeroporto/TorreDeControle"]
+transform=Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 11, 0)
+mesh=SubResource("BoxMesh_torre_topo")
+surface_material_override/0=SubResource("StandardMaterial3D_telhado")
+
+; TEMPORÁRIO: hangar (primitiva BoxMesh — substituir por modelo 3D)
+[node name="Hangar" type="MeshInstance3D" parent="Aeroporto"]
+transform=Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 2.5, 10)
+mesh=SubResource("BoxMesh_hangar")
+surface_material_override/0=SubResource("StandardMaterial3D_hangar")
+
+; TEMPORÁRIO: avião parado (primitivas — substituir por modelo 3D de avião)
+[node name="Aviao" type="Node3D" parent="Aeroporto"]
+transform=Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 8)
+
+[node name="Fuselagem" type="MeshInstance3D" parent="Aeroporto/Aviao"]
+transform=Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 0, 0)
+mesh=SubResource("CylinderMesh_fuselagem")
+surface_material_override/0=SubResource("StandardMaterial3D_fuselagem")
+
+[node name="Bico" type="MeshInstance3D" parent="Aeroporto/Aviao"]
+transform=Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 4.5)
+mesh=SubResource("BoxMesh_bico")
+surface_material_override/0=SubResource("StandardMaterial3D_fuselagem")
+
+[node name="Asas" type="MeshInstance3D" parent="Aeroporto/Aviao"]
+transform=Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+mesh=SubResource("BoxMesh_asa")
+surface_material_override/0=SubResource("StandardMaterial3D_asa")
+
+[node name="CaudaVertical" type="MeshInstance3D" parent="Aeroporto/Aviao"]
+transform=Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -3.5)
+mesh=SubResource("BoxMesh_cauda")
+surface_material_override/0=SubResource("StandardMaterial3D_asa")
+
+[node name="CaudaHorizontal" type="MeshInstance3D" parent="Aeroporto/Aviao"]
+transform=Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -3.8)
+mesh=SubResource("BoxMesh_cauda_horizontal")
+surface_material_override/0=SubResource("StandardMaterial3D_asa")
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Control" type="Control" parent="UI"]
+anchors_preset=15
+anchor_right=1.0
+anchor_bottom=1.0
+grow_horizontal=2
+grow_vertical=2
+mouse_filter=2
+
+[node name="Titulo" type="Label" parent="UI/Control"]
+anchors_preset=5
+anchor_left=0.5
+anchor_right=0.5
+offset_left=-300.0
+offset_top=20.0
+offset_right=300.0
+offset_bottom=70.0
+grow_horizontal=2
+theme_override_font_sizes/font_size=36
+text="Bem-vindo ao Airline Empire!"
+horizontal_alignment=1
+
+[node name="Subtitulo" type="Label" parent="UI/Control"]
+anchors_preset=5
+anchor_left=0.5
+anchor_right=0.5
+offset_left=-300.0
+offset_top=70.0
+offset_right=300.0
+offset_bottom=100.0
+grow_horizontal=2
+theme_override_font_sizes/font_size=20
+text="Construa o seu império aéreo ✈"
+horizontal_alignment=1
+
+[node name="Visuals" type="Node3D" parent="."]
+script=ExtResource("1_visuals")
+
+[node name="AtualizacaoUI" type="CanvasLayer" parent="."]
+script=ExtResource("2_updateui")
